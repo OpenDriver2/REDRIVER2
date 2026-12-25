@@ -42,4 +42,5 @@
 - PC version user replay file loading from Main menu
 - PC version now automatically saves undercover campaign progress
 - PC version now has command line arguments
+- PC version started from RecompLauncher now keeps settings, saves and replays in the game's `recompdata` folder. To keep earlier progress, copy the files from `.driver2` in your user folder to `recompdata/saves`, and your `Replays` folder to `recompdata`
 - Memory card overlay removed

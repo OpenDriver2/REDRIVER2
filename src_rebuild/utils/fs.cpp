@@ -108,7 +108,8 @@ const char* FS_FindFirst(const char* wildcard, FS_FINDDATA** findData)
 
 	if (glob(newFind->wildcard, 0, NULL, &newFind->gl) == 0 && newFind->gl.gl_pathc > 0)
 	{
-		newFind->pathlen = strchr(newFind->wildcard, '.') - newFind->wildcard - 1;
+		const char* lastSlash = strrchr(newFind->wildcard, '/');
+		newFind->pathlen = lastSlash ? lastSlash - newFind->wildcard + 1 : 0;
 		newFind->index = 0;
 		return newFind->gl.gl_pathv[newFind->index] + newFind->pathlen;
 	}

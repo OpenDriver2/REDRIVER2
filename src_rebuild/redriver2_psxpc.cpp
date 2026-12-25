@@ -516,6 +516,22 @@ int main(int argc, char** argv)
 	const char* configFilename = "config.ini";
 	const char* cdImageFileName = NULL;
 
+	// RecompLauncher keeps settings in its data folder so updates don't overwrite them
+	char dataConfigFilename[2048];
+	const char* launcherDataPath = getenv("RECOMPLAUNCHER_DATA");
+
+	if (launcherDataPath && *launcherDataPath)
+	{
+		snprintf(dataConfigFilename, sizeof(dataConfigFilename), "%s/config.ini", launcherDataPath);
+
+		FILE* fp = fopen(dataConfigFilename, "rb");
+		if (fp)
+		{
+			fclose(fp);
+			configFilename = dataConfigFilename;
+		}
+	}
+
 	for (int i = 1; i < argc; i++)
 	{
 		if (!strcmp(argv[i], "-ini"))
@@ -527,6 +543,17 @@ int main(int argc, char** argv)
 		{
 			i++;
 			cdImageFileName = argv[i];
+		}
+		else if (!strncmp(argv[i], "--game=", 7))
+		{
+			cdImageFileName = argv[i] + 7;
+
+			// remove it, so the game starts with intro as it does without arguments
+			for (int j = i; j < argc; j++)
+				argv[j] = argv[j + 1];
+
+			argc--;
+			i--;
 		}
 	}
 

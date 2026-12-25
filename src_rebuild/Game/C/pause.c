@@ -704,7 +704,7 @@ void SkipCutscene(int direction)
 void SaveReplay(int direction)
 {
 	char* result;
-	char filename[64];
+	char filename[2112];
 
 #ifdef PSX
 	UNIMPLEMENTED();
@@ -732,7 +732,10 @@ void SaveReplay(int direction)
 	{
 		int cnt;
 		FILE* temp;
-		_mkdir("Replays");
+		char replaysPath[2048];
+
+		GetReplaysPath(replaysPath);
+		_mkdir(replaysPath);
 
 		ClearMem(EnterNameText, REPLAY_NAME_LEN);
 		
@@ -748,7 +751,7 @@ void SaveReplay(int direction)
 			while (cnt < 1000)
 			{
 				sprintf(EnterNameText, "Chase%d", cnt);
-				sprintf(filename, "Replays/%s.D2RP", EnterNameText);
+				sprintf(filename, "%s/%s.D2RP", replaysPath, EnterNameText);
 
 				if ((temp = fopen(filename, "r")) != NULL)
 				{
@@ -771,7 +774,7 @@ void SaveReplay(int direction)
 
 		if (result)
 		{
-			sprintf(filename, "Replays/%s.D2RP", result);
+			sprintf(filename, "%s/%s.D2RP", replaysPath, result);
 
 			if (SaveReplayToFile(filename))
 			{

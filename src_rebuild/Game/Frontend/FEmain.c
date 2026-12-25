@@ -760,7 +760,12 @@ void SetVariable(int var)
 #else
 				// [A] temporary
 				// TODO: Do menu with the replays
-				if(LoadReplayFromFile("Replays/CHASE.D2RP"))
+				char replayPath[2048];
+
+				GetReplaysPath(replayPath);
+				strcat(replayPath, "/CHASE.D2RP");
+
+				if(LoadReplayFromFile(replayPath))
 				{
 					StoredGameType = GameType;
 					GameType = GAME_LOADEDREPLAY;
@@ -3947,10 +3952,14 @@ int UserReplaySelectScreen(int bSetup)
 		FS_FINDDATA* fd;
 		const char* filename;
 		const char* tmp;
+		char replaysPath[2048];
+
+		GetReplaysPath(replaysPath);
+		strcat(replaysPath, "/*.D2RP");
 
 		gFEReplayCount = 0;
 		fd = NULL;
-		filename = FS_FindFirst("Replays/*.D2RP", &fd);
+		filename = FS_FindFirst(replaysPath, &fd);
 
 		while (filename)
 		{
@@ -4006,10 +4015,12 @@ int UserReplaySelectScreen(int bSetup)
 	{
 		if (feNewPad & MPAD_CROSS)
 		{
-			char filename[64];
+			char filename[2112];
 			int selectedReplay = pCurrButton->var;
 
-			sprintf(filename, "Replays/%s", gFEReplayList[selectedReplay]);
+			GetReplaysPath(filename);
+			strcat(filename, "/");
+			strcat(filename, gFEReplayList[selectedReplay]);
 
 			if (LoadReplayFromFile(filename))
 			{
