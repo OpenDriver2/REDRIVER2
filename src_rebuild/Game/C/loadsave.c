@@ -90,6 +90,18 @@ void GetGameProfilePath(char* str)
 {
 	char* homepath;
 
+	// RecompLauncher tells where all game data must be written
+	homepath = getenv("RECOMPLAUNCHER_DATA");
+
+	if (homepath && *homepath)
+	{
+		strcpy(str, homepath);
+		strcat(str, "/saves");
+
+		_mkdir(str);
+		return;
+	}
+
 	homepath = getenv(HOME_ENV); // "USERPROFILE"
 
 	if (homepath)
@@ -103,6 +115,24 @@ void GetGameProfilePath(char* str)
 	else
 	{
 		str[0] = 0;
+	}
+}
+
+// [A] user replays folder, next to the game by default
+void GetReplaysPath(char* str)
+{
+	char* datapath;
+
+	datapath = getenv("RECOMPLAUNCHER_DATA");
+
+	if (datapath && *datapath)
+	{
+		strcpy(str, datapath);
+		strcat(str, "/Replays");
+	}
+	else
+	{
+		strcpy(str, "Replays");
 	}
 }
 #endif // PSX

@@ -11,6 +11,8 @@ extern void SaveCurrentGame();
 
 #ifndef PSX
 
+extern void GetReplaysPath(char* str);
+
 extern int LoadReplayFromFile(char* fileName);
 extern int SaveReplayToFile(char* filename);
 

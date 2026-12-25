@@ -1,0 +1,354 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "REDRIVER2",
+  "repo": "OpenDriver2/REDRIVER2",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your dump of Driver 2 disc 1, USA (SLUS-01161) or Europe English (SLES-02993), as a raw .bin",
+      "help": "Only disc 1 is needed to play all missions. Movies aren't shown and mission cutscenes have subtitles but no voices, until you convert them from your discs. How: see Open Movies, Voices and Mods Folder on the game's page.",
+      "role": "game",
+      "formats": [{ "type": "file", "extensions": ["bin", "cue"] }],
+      "check": { "ids": ["SLUS-01161", "SLES-02993"] },
+      "dumps": [
+        { "name": "USA", "size": 647265696, "crc32": "da799b3f" },
+        { "name": "USA (Rev 1)", "size": 647268048, "crc32": "ada7217b" },
+        { "name": "Europe", "size": 645428784, "crc32": "d2360fc4" },
+        { "name": "Europe (Rev 1)", "size": 645428784, "crc32": "1886db09" }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["REDRIVER2.exe", "REDRIVER2_dev.exe", "REDRIVER2", "REDRIVER2_dev"],
+    "args": ["--game={input:game}"],
+    "opens": "game"
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [{ "path": "{data}/config.ini" }],
+      "new": {
+        "kbcontrols_game/cross": "Up",
+        "kbcontrols_game/square": "Down",
+        "kbcontrols_game/circle": "Right Shift",
+        "kbcontrols_game/triangle": "Space",
+        "kbcontrols_game/left": "Left",
+        "kbcontrols_game/right": "Right",
+        "kbcontrols_game/start": "Escape",
+        "kbcontrols_game/select": "C",
+        "kbcontrols_game/l1": "Right Ctrl",
+        "kbcontrols_game/r1": "H",
+        "kbcontrols_game/l2": "A",
+        "kbcontrols_game/r2": "D",
+        "kbcontrols_game/l3": "S",
+        "kbcontrols_game/r3": "Return",
+        "controls_game/cross": "a",
+        "controls_game/square": "x",
+        "controls_game/circle": "b",
+        "controls_game/triangle": "y",
+        "controls_game/up": "dpup",
+        "controls_game/down": "dpdown",
+        "controls_game/left": "dpleft",
+        "controls_game/right": "dpright",
+        "controls_game/start": "start",
+        "controls_game/select": "back",
+        "controls_game/l1": "leftshoulder",
+        "controls_game/r1": "rightshoulder",
+        "controls_game/l2": "lefttrigger",
+        "controls_game/r2": "righttrigger",
+        "controls_game/l3": "leftstick",
+        "controls_game/r3": "rightstick",
+        "controls_game/axis_left_x": "leftx",
+        "controls_game/axis_left_y": "lefty",
+        "controls_game/axis_right_x": "rightx",
+        "controls_game/axis_right_y": "righty",
+        "kbcontrols_menu/cross": "Return",
+        "kbcontrols_menu/square": "Q",
+        "kbcontrols_menu/circle": "Right Shift",
+        "kbcontrols_menu/triangle": "Escape",
+        "kbcontrols_menu/start": "Escape",
+        "kbcontrols_menu/up": "Up",
+        "kbcontrols_menu/down": "Down",
+        "kbcontrols_menu/left": "Left",
+        "kbcontrols_menu/right": "Right",
+        "kbcontrols_menu/select": "H",
+        "pad/pad1device": "-1",
+        "pad/pad2device": "-1",
+        "render/windowWidth": "1280",
+        "render/windowHeight": "720",
+        "render/fullscreen": "0",
+        "render/screenWidth": "0",
+        "render/screenHeight": "0",
+        "render/pgxpTextureMapping": "1",
+        "render/bilinearFiltering": "1",
+        "render/pgxpZbuffer": "1",
+        "render/vsync": "1",
+        "game/languageId": "0",
+        "game/drawDistance": "1800",
+        "game/dynamicLights": "1",
+        "game/fieldOfView": "256",
+        "game/disableChicagoBridges": "0",
+        "game/freeCamera": "1",
+        "game/fastLoadingScreens": "1",
+        "game/widescreenOverlays": "1",
+        "game/driver1music": "0",
+        "game/overrideContent": "0"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "fullscreen",
+      "label": "Fullscreen",
+      "help": "Uses your screen's own resolution.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "render/fullscreen": "0" } },
+        { "label": "On", "set": { "render/fullscreen": "1" } }
+      ],
+      "defaults": { "render/fullscreen": "0" }
+    },
+    {
+      "id": "window",
+      "label": "Window Size",
+      "group": "Graphics",
+      "when": { "render/fullscreen": "0" },
+      "choices": [
+        { "label": "1280 x 720", "set": { "render/windowWidth": "1280", "render/windowHeight": "720" } },
+        { "label": "1600 x 900", "set": { "render/windowWidth": "1600", "render/windowHeight": "900" } },
+        { "label": "1920 x 1080", "set": { "render/windowWidth": "1920", "render/windowHeight": "1080" } },
+        { "label": "2560 x 1440", "set": { "render/windowWidth": "2560", "render/windowHeight": "1440" } },
+        { "label": "960 x 720 (4:3)", "set": { "render/windowWidth": "960", "render/windowHeight": "720" } },
+        { "label": "1280 x 960 (4:3)", "set": { "render/windowWidth": "1280", "render/windowHeight": "960" } }
+      ],
+      "defaults": { "render/windowWidth": "1280", "render/windowHeight": "720" }
+    },
+    {
+      "id": "vsync",
+      "label": "VSync",
+      "help": "Stops the picture from tearing.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "render/vsync": "0" } },
+        { "label": "On", "set": { "render/vsync": "1" } }
+      ],
+      "defaults": { "render/vsync": "1" }
+    },
+    {
+      "id": "filtering",
+      "label": "Texture Filtering",
+      "help": "Smooths textures. Off looks like the PlayStation.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "render/bilinearFiltering": "0" } },
+        { "label": "On", "set": { "render/bilinearFiltering": "1" } }
+      ],
+      "defaults": { "render/bilinearFiltering": "1" }
+    },
+    {
+      "id": "perspective",
+      "label": "Perspective Correct Textures",
+      "help": "Stops textures from warping. Off looks like the PlayStation.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "render/pgxpTextureMapping": "0" } },
+        { "label": "On", "set": { "render/pgxpTextureMapping": "1" } }
+      ],
+      "defaults": { "render/pgxpTextureMapping": "1" }
+    },
+    {
+      "id": "zbuffer",
+      "label": "Z-Buffer",
+      "help": "Draws near things in front of far ones correctly.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "render/pgxpZbuffer": "0" } },
+        { "label": "On", "set": { "render/pgxpZbuffer": "1" } }
+      ],
+      "defaults": { "render/pgxpZbuffer": "1" }
+    },
+    {
+      "id": "distance",
+      "label": "Draw Distance",
+      "group": "Graphics",
+      "slider": { "key": "game/drawDistance", "min": 441, "max": 1800, "step": 1, "format": "%d" },
+      "defaults": { "game/drawDistance": "1800" }
+    },
+    {
+      "id": "fov",
+      "label": "Field of View",
+      "help": "256 is the original.",
+      "group": "Graphics",
+      "slider": { "key": "game/fieldOfView", "min": 128, "max": 384, "step": 8, "format": "%d" },
+      "defaults": { "game/fieldOfView": "256" }
+    },
+    {
+      "id": "lights",
+      "label": "Dynamic Street Lights",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "game/dynamicLights": "0" } },
+        { "label": "On", "set": { "game/dynamicLights": "1" } }
+      ],
+      "defaults": { "game/dynamicLights": "1" }
+    },
+    {
+      "id": "overlays",
+      "label": "Widescreen Overlays",
+      "help": "Puts the map, bars and stats in the corners of a wide screen.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "game/widescreenOverlays": "0" } },
+        { "label": "On", "set": { "game/widescreenOverlays": "1" } }
+      ],
+      "defaults": { "game/widescreenOverlays": "1" }
+    },
+    {
+      "id": "language",
+      "label": "Text Language",
+      "group": "Game",
+      "choices": [
+        { "label": "English", "set": { "game/languageId": "0" } },
+        { "label": "Italian", "set": { "game/languageId": "1" } },
+        { "label": "German", "set": { "game/languageId": "2" } },
+        { "label": "French", "set": { "game/languageId": "3" } },
+        { "label": "Spanish", "set": { "game/languageId": "4" } }
+      ],
+      "defaults": { "game/languageId": "0" }
+    },
+    {
+      "id": "loading",
+      "label": "Fast Loading Screens",
+      "group": "Game",
+      "choices": [
+        { "label": "Off", "set": { "game/fastLoadingScreens": "0" } },
+        { "label": "On", "set": { "game/fastLoadingScreens": "1" } }
+      ],
+      "defaults": { "game/fastLoadingScreens": "1" }
+    },
+    {
+      "id": "freecamera",
+      "label": "Free Camera",
+      "help": "Press F7 in the game to turn it on.",
+      "group": "Game",
+      "choices": [
+        { "label": "Off", "set": { "game/freeCamera": "0" } },
+        { "label": "On", "set": { "game/freeCamera": "1" } }
+      ],
+      "defaults": { "game/freeCamera": "1" }
+    },
+    {
+      "id": "keys",
+      "label": "Keyboard",
+      "group": "Controls",
+      "bindings": {
+        "max": 1,
+        "actions": [
+          { "label": "Accelerate", "key": "kbcontrols_game/cross" },
+          { "label": "Brake", "key": "kbcontrols_game/square" },
+          { "label": "Steer Left", "key": "kbcontrols_game/left" },
+          { "label": "Steer Right", "key": "kbcontrols_game/right" },
+          { "label": "Fast Steer", "key": "kbcontrols_game/l1" },
+          { "label": "Handbrake", "key": "kbcontrols_game/triangle" },
+          { "label": "Burnout", "key": "kbcontrols_game/circle" },
+          { "label": "Horn", "key": "kbcontrols_game/r1" },
+          { "label": "Leave Car", "key": "kbcontrols_game/r3" },
+          { "label": "Look Left", "key": "kbcontrols_game/l2" },
+          { "label": "Look Right", "key": "kbcontrols_game/r2" },
+          { "label": "Look Back", "key": "kbcontrols_game/l3" },
+          { "label": "Change Camera", "key": "kbcontrols_game/select" },
+          { "label": "Pause", "key": "kbcontrols_game/start" }
+        ],
+        "names": {
+          "Shift": "Left Shift",
+          "Ctrl": "Left Ctrl",
+          "Alt": "Left Alt",
+          "Page Up": "PageUp",
+          "Page Down": "PageDown",
+          "Caps Lock": "CapsLock",
+          "Numpad 0": "Keypad 0",
+          "Numpad 1": "Keypad 1",
+          "Numpad 2": "Keypad 2",
+          "Numpad 3": "Keypad 3",
+          "Numpad 4": "Keypad 4",
+          "Numpad 5": "Keypad 5",
+          "Numpad 6": "Keypad 6",
+          "Numpad 7": "Keypad 7",
+          "Numpad 8": "Keypad 8",
+          "Numpad 9": "Keypad 9",
+          "Comma": ",",
+          "Period": ".",
+          "Slash": "/",
+          "Minus": "-"
+        }
+      },
+      "defaults": {
+        "kbcontrols_game/cross": "Up",
+        "kbcontrols_game/square": "Down",
+        "kbcontrols_game/left": "Left",
+        "kbcontrols_game/right": "Right",
+        "kbcontrols_game/l1": "Right Ctrl",
+        "kbcontrols_game/triangle": "Space",
+        "kbcontrols_game/circle": "Right Shift",
+        "kbcontrols_game/r1": "H",
+        "kbcontrols_game/r3": "Return",
+        "kbcontrols_game/l2": "A",
+        "kbcontrols_game/r2": "D",
+        "kbcontrols_game/l3": "S",
+        "kbcontrols_game/select": "C",
+        "kbcontrols_game/start": "Escape"
+      }
+    },
+    {
+      "id": "bridges",
+      "label": "Chicago Bridges",
+      "help": "Always Down is experimental. Traffic then uses the bridges too.",
+      "group": "Extras",
+      "choices": [
+        { "label": "Opening", "set": { "game/disableChicagoBridges": "0" } },
+        { "label": "Always Down", "set": { "game/disableChicagoBridges": "1" } }
+      ],
+      "defaults": { "game/disableChicagoBridges": "0" }
+    },
+    {
+      "id": "mods",
+      "label": "Texture and Car Mods",
+      "help": "Uses replacement textures and car models you put in the DRIVER2 folder.",
+      "group": "Extras",
+      "choices": [
+        { "label": "Off", "set": { "game/overrideContent": "0" } },
+        { "label": "On", "set": { "game/overrideContent": "1" } }
+      ],
+      "defaults": { "game/overrideContent": "0" }
+    },
+    {
+      "id": "d1music",
+      "label": "Driver 1 Music",
+      "help": "Needs the first Driver's MUSIC.BIN, saved as D1MUSIC.BIN in the DRIVER2/SOUND folder.",
+      "group": "Extras",
+      "choices": [
+        { "label": "Off", "set": { "game/driver1music": "0" } },
+        { "label": "On", "set": { "game/driver1music": "1" } }
+      ],
+      "defaults": { "game/driver1music": "0" }
+    }
+  ],
+  "groups": [{ "id": "Extras", "advanced": true }],
+  "saves": ["{data}/saves", "{data}/Replays", "{data}/config.ini"],
+  "folders": {
+    "content": [{ "path": "{install}/DRIVER2" }],
+    "replays": [{ "path": "{data}/Replays" }]
+  },
+  "actions": [
+    { "id": "content", "label": "Open Movies, Voices and Mods Folder", "help": "To add movies and voices, you need Java and .bin files of both discs. In the game's folder, one level up from this one, put them in the folder named install as Driver2CD1.bin and Driver2CD2.bin, and run _convert_cd_fmv_xa. Afterwards you can delete the two copies. Updates keep the result.", "open": "content" },
+    { "id": "replays", "label": "Open Replays Folder", "open": "replays" }
+  ],
+  "looks": { "graphics": "opengl" },
+  "system": {
+    "windows": { "graphics": { "opengl": "3.1" } },
+    "linux": { "glibc": "2.29", "graphics": { "opengl": "3.1" } },
+    "notes": "Windows: if the game doesn't start, install Microsoft's Visual C++ Redistributable (x86) from https://aka.ms/vs/16/release/vc_redist.x86.exe\nLinux: needs SDL2, OpenAL and libjpeg.so.8 from your distribution."
+  }
+}
