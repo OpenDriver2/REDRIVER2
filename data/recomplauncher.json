@@ -21,7 +21,8 @@
   ],
   "start": {
     "program": ["REDRIVER2.exe", "REDRIVER2_dev.exe", "REDRIVER2", "REDRIVER2_dev"],
-    "args": ["--game={input:game}"]
+    "args": ["--game={input:game}"],
+    "opens": "game"
   },
   "config": [
     {
