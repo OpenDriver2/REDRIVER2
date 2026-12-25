@@ -1,6 +1,8 @@
 # REDRIVER2 (Reverse-Engineered Driver 2)
 [![Build status (Master)](https://ci.appveyor.com/api/projects/status/p3smpt14elwlpcad/branch/master?svg=true)](https://ci.appveyor.com/project/SoapyMan/redriver2/branch/master)
 
+<a href="https://recomplauncher.com/game/redriver2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 Windows
 
 ![](https://i.ibb.co/2q1pp06/red2.png)
