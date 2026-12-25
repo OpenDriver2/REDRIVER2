@@ -7,7 +7,7 @@
     {
       "id": "game",
       "label": "Your dump of Driver 2 disc 1, USA (SLUS-01161) or Europe English (SLES-02993), as a raw .bin",
-      "help": "Only disc 1 is needed to play all missions. Movies aren't shown and characters have no voices in mission cutscenes, only subtitles. To add them, put both discs in the game's install folder as Driver2CD1.bin and Driver2CD2.bin, then run _convert_cd_fmv_xa in the game's folder. It needs Java.",
+      "help": "Only disc 1 is needed to play all missions. Movies aren't shown and mission cutscenes have subtitles but no voices, until you convert them from your discs. How: see Open Movies, Voices and Mods Folder on the game's page.",
       "role": "game",
       "formats": [{ "type": "file", "extensions": ["bin", "cue"] }],
       "check": { "ids": ["SLUS-01161", "SLES-02993"] },
@@ -335,13 +335,13 @@
     }
   ],
   "groups": [{ "id": "Extras", "advanced": true }],
-  "saves": ["{data}/saves", "{data}/Replays"],
+  "saves": ["{data}/saves", "{data}/Replays", "{data}/config.ini"],
   "folders": {
     "content": [{ "path": "{install}/DRIVER2" }],
     "replays": [{ "path": "{data}/Replays" }]
   },
   "actions": [
-    { "id": "content", "label": "Open Movies, Voices and Mods Folder", "help": "Converted movies are in FMV and voices in XA. Updates keep them.", "open": "content" },
+    { "id": "content", "label": "Open Movies, Voices and Mods Folder", "help": "To add movies and voices, you need Java and .bin files of both discs. In the game's folder, one level up from this one, put them in the folder named install as Driver2CD1.bin and Driver2CD2.bin, and run _convert_cd_fmv_xa. Afterwards you can delete the two copies. Updates keep the result.", "open": "content" },
     { "id": "replays", "label": "Open Replays Folder", "open": "replays" }
   ],
   "looks": { "graphics": "opengl" },
