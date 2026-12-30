@@ -474,6 +474,7 @@ void DrawLensFlare(void)
 	static char last_attempt_failed; // offset 0x0
 	static ushort buffer[16*10];
 
+	// limits of the sun sample on the screen: left, top, right, bottom
 	RECT16 viewp = { -1,-1,321,257 };
 
 	int flarez;
@@ -644,36 +645,40 @@ void DrawLensFlare(void)
 			}
 		}
 
-#if USE_PGXP
-		// remap
-		PsyX_GetPSXWidescreenMappedViewport(&viewp);
-		sun_pers_conv_position.vx = RemapVal(sun_pers_conv_position.vx, float(viewp.x), float(viewp.w), 0.0f, 320.0f);
+#ifndef PSX
+		// [A] below the NTSC screen there is nothing to sample
+		viewp.h = SCREEN_H + 1;
 #endif
-		
+
+#if USE_PGXP
+		// [A] widescreen shows more at the sides; emuViewport.w is the right edge
+		RECT16 emuViewport;
+		PsyX_GetPSXWidescreenMappedViewport(&emuViewport);
+
+		// screen position adjustment does not move the picture
+		viewp.x = emuViewport.x - last->disp.screen.x - 1;
+		viewp.w = emuViewport.w - last->disp.screen.x + 1;
+#endif
+
 		sun_pers_conv_position.vx = sun_pers_conv_position.vx - 8;
 		sun_pers_conv_position.vy = sun_pers_conv_position.vy - 4;
 		
 		// store framebuffer image of sun separately in VRAM
-		if (sun_pers_conv_position.vx > -1 &&
-			sun_pers_conv_position.vy > -1 &&
-			sun_pers_conv_position.vx + 16 < 321 &&
-			sun_pers_conv_position.vy + 10 < 257)
+		if (sun_pers_conv_position.vx > viewp.x &&
+			sun_pers_conv_position.vy > viewp.y &&
+			sun_pers_conv_position.vx + 16 < viewp.w &&
+			sun_pers_conv_position.vy + 10 < viewp.h)
 		{
 			last_attempt_failed = 0;
 
 			source.x = sun_pers_conv_position.vx;
-			source.y = sun_pers_conv_position.vy + last->disp.disp.y;
+			source.y = (short)sun_pers_conv_position.vy + last->disp.disp.y;
 
-#if 1//def PSX
 			sample_sun = (DR_MOVE*)current->primptr;
 			SetDrawMove(sample_sun, &source, 1008, 456);
 
 			addPrim(current->ot + 0x20, sample_sun);
 			current->primptr += sizeof(DR_MOVE);
-#else
-			// to avoid delays and uploads to GPU we're simply going to directly request from screen VRAM area
-			sun_source = source;
-#endif
 		}
 		else
 		{
